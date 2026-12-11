@@ -766,3 +766,63 @@ header.site2 .dds a.dds-all{grid-column:1/-1;color:var(--accent)!important;font-
  header.site2 .dds a{color:#fff!important;padding:7px 0!important;font-size:13px!important}
  header.site2 .dds a.dds-all{color:#fff!important;text-decoration:underline}
 }
+
+/* ===== Lamp login / sign-up ===== */
+.lamp-scene{--lc:#F5C542;--joint:#3a3d42;position:relative;min-height:calc(100vh - 90px);background:#07080a;color:#E9E8E2;overflow:hidden;padding:40px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;align-items:center}
+.lamp-scene::before{content:"";position:absolute;left:8%;top:12%;width:70vmin;height:70vmin;border-radius:50%;background:radial-gradient(circle,var(--lc),transparent 65%);opacity:0;transition:opacity .6s,background .6s;pointer-events:none}
+.lamp-scene.on::before{opacity:.22}
+.lamp-scene.on{--joint:var(--lc)}
+.lamp-brand{text-align:center;position:relative;z-index:1}
+.lamp-brand h1{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(30px,4vw,44px);text-transform:none;letter-spacing:.01em;color:#8b8a84;transition:color .6s,text-shadow .6s}
+.lamp-scene.on .lamp-brand h1{color:var(--lc);text-shadow:0 0 24px color-mix(in srgb,var(--lc) 45%,transparent)}
+.lamp-brand p{font:600 10px var(--hd);letter-spacing:.32em;text-transform:uppercase;color:#5d5c57;margin-top:6px;display:flex;align-items:center;gap:10px;justify-content:center}
+.lamp-brand p::before,.lamp-brand p::after{content:"";width:40px;height:1px;background:#2c2d30}
+.lamp-stage{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,60px);margin-top:28px;width:100%;max-width:980px;flex-wrap:wrap}
+.lamp-wrap{position:relative;width:min(320px,80vw);flex:none}
+.lamp-svg{width:100%;height:auto;display:block;overflow:visible}
+.lamp-svg .cone,.lamp-svg .pool{opacity:0;transition:opacity .5s}
+.lamp-scene.on .lamp-svg .cone{opacity:.75;filter:blur(1px)}
+.lamp-scene.on .lamp-svg .pool{opacity:.7}
+.lamp-svg .bulb{opacity:0;transition:opacity .4s}
+.lamp-scene.on .lamp-svg .bulb{opacity:1;filter:drop-shadow(0 0 10px var(--lc))}
+.lamp-svg .rim,.lamp-svg circle,.lamp-svg .cord-line{transition:stroke .5s}
+.cord-knob{position:absolute;left:calc(205/320*100%);top:calc(245/500*100%);width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid var(--joint);background:#111214;cursor:grab;box-shadow:0 0 0 6px rgba(255,255,255,.03);transition:border-color .5s,box-shadow .5s;padding:0}
+.cord-knob:hover{box-shadow:0 0 0 8px rgba(255,255,255,.06)}
+.lamp-scene.on .cord-knob{box-shadow:0 0 14px color-mix(in srgb,var(--lc) 60%,transparent)}
+.cord-knob.pull{animation:pull .35s ease}
+@keyframes pull{40%{transform:translateY(22px)}100%{transform:none}}
+.lamp-hint{text-align:center;color:#5d5c57;font-size:13px;margin-top:6px}
+.lamp-scene.on .lamp-hint{color:#77766f}
+.lamp-card{width:min(380px,100%);background:linear-gradient(180deg,#141518,#0f1012);border:1px solid #23252a;border-radius:18px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px color-mix(in srgb,var(--lc) 12%,transparent);opacity:0;transform:translateX(30px) scale(.98);transition:opacity .5s,transform .5s,box-shadow .6s;pointer-events:none}
+.lamp-scene.on .lamp-card{opacity:1;transform:none;pointer-events:auto}
+.lc-top{display:flex;justify-content:space-between;align-items:center;font:700 9px var(--hd);letter-spacing:.24em;text-transform:uppercase;color:var(--lc);transition:color .5s}
+.lc-top i{width:6px;height:6px;border-radius:50%;background:var(--lc);box-shadow:0 0 8px var(--lc)}
+.lamp-card h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:40px;text-transform:none;color:#F2F1EC;margin-top:10px;letter-spacing:0}
+.lc-sub{color:#6f6e68;font-size:12px;margin-top:2px}
+.lc-tabs{display:flex;gap:18px;margin:16px 0 14px;border-bottom:1px solid #23252a}
+.lc-tabs a{color:#6f6e68;text-decoration:none;font-size:13px;padding:6px 0;border-bottom:2px solid transparent;margin-bottom:-1px}
+.lc-tabs a.on{color:#F2F1EC;border-color:var(--lc)}
+.lamp-card .form{gap:12px}
+.lamp-card .field label{color:#9c9b94;font-family:var(--body);text-transform:none;letter-spacing:0;font-size:12px}
+.lamp-card .lbl-row{display:flex;justify-content:space-between;align-items:center}
+.lamp-card .forgot-link{color:var(--lc);font-size:11px;font-weight:500;text-decoration:none}
+.lamp-card input:not([type=checkbox]){background:#0b0c0e!important;border:1px solid #26282d!important;color:#EDECE6!important;border-radius:9px!important;padding:11px 12px!important;font-size:14px}
+.lamp-card input:not([type=checkbox]):focus{border-color:var(--lc)!important;outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--lc) 18%,transparent)}
+.lamp-card input::placeholder{color:#4d4c48}
+.lamp-card .f2{grid-template-columns:1fr 1fr;gap:10px}
+.lamp-card .pw-eye{color:#6f6e68}
+.lamp-card .pw-eye:hover{background:#1b1c1f;color:#EDECE6}
+.lamp-card .pw-rules{color:#6f6e68}
+.remember{display:flex;align-items:center;gap:8px;font-size:12px;color:#9c9b94;cursor:pointer}
+.remember input{accent-color:var(--lc);width:14px;height:14px}
+.lamp-btn{width:100%;border:0;border-radius:10px;padding:13px;background:var(--lc);color:#111;font:700 14px var(--body);cursor:pointer;transition:background .5s,filter .15s;margin-top:4px}
+.lamp-btn:hover{filter:brightness(1.08)}
+.lamp-card .err{min-height:0;font-size:12px}
+.lamp-card .notice{background:#0b0c0e;border-color:#26282d;color:#CFCEC7;font-size:12px}
+.lamp-card .notice.ok{border-color:color-mix(in srgb,var(--lc) 45%,transparent)}
+.lamp-card .forgot-box{border-color:#23252a}
+.lamp-card .forgot-box .muted{color:#6f6e68}
+.lamp-card .btn.sm.pri{background:var(--lc);border-color:var(--lc);color:#111}
+@media (max-width:760px){.lamp-stage{flex-direction:column;gap:0}.lamp-wrap{width:min(250px,70vw)}.lamp-card{transform:translateY(20px)}.lamp-scene{padding-top:28px}}
+@media (max-width:420px){.lamp-card .f2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.lamp-card,.lamp-scene::before,.cord-knob{transition:none;animation:none}}

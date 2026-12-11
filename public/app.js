@@ -457,6 +457,44 @@ function pgReset(){
    <p class="err" id="r_err"></p><button class="btn pri" type="submit">Save new password</button></form>`
    :`<p>This reset link has expired or was already used.</p><p class="muted" style="margin-top:8px">Go to the login page, click <b>Forgot password?</b> and request a new link.</p><a class="btn pri" href="/account" style="margin-top:16px">Go to login</a>`}</div></div></section>`;
 }
+var LAMP={step:-1};
+const LAMP_COLORS=["#F5C542","#2FE3D2","#FF3D7F","#3DDC84","#CDD6F6"];
+function lampSVG(){return `<svg class="lamp-svg" viewBox="0 0 320 500" aria-hidden="true">
+ <defs><linearGradient id="coneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lc)" stop-opacity=".95"/><stop offset=".55" stop-color="var(--lc)" stop-opacity=".45"/><stop offset="1" stop-color="var(--lc)" stop-opacity=".12"/></linearGradient>
+ <radialGradient id="poolG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="var(--lc)" stop-opacity=".9"/><stop offset="1" stop-color="var(--lc)" stop-opacity="0"/></radialGradient></defs>
+ <polygon class="cone" points="88,128 212,128 300,470 10,470" fill="url(#coneG)"/>
+ <ellipse class="pool" cx="150" cy="468" rx="150" ry="22" fill="url(#poolG)"/>
+ <ellipse cx="128" cy="462" rx="58" ry="11" fill="#1a1c1f" stroke="#2a2d31"/>
+ <ellipse class="base-ring" cx="128" cy="458" rx="10" ry="3" fill="none" stroke="#3a3d42" stroke-width="2"/>
+ <rect x="124" y="420" width="8" height="40" rx="3" fill="#24272b"/>
+ <line x1="128" y1="425" x2="98" y2="295" stroke="#24272b" stroke-width="9" stroke-linecap="round"/>
+ <circle cx="98" cy="295" r="9" fill="#1d1f23" stroke="var(--joint)" stroke-width="2"/>
+ <line x1="98" y1="295" x2="150" y2="128" stroke="#24272b" stroke-width="9" stroke-linecap="round"/>
+ <path d="M80 122 Q86 40 150 38 Q214 40 220 122 Z" fill="#222529"/>
+ <path d="M96 70 Q120 50 150 48" stroke="#2f3338" stroke-width="3" fill="none"/>
+ <ellipse class="rim" cx="150" cy="123" rx="72" ry="12" fill="#15171a" stroke="var(--joint)" stroke-width="3"/>
+ <ellipse class="bulb" cx="150" cy="124" rx="44" ry="6" fill="var(--lc)"/>
+ <line class="cord-line" x1="205" y1="125" x2="205" y2="245" stroke="var(--joint)" stroke-width="2"/>
+</svg>`}
+function authScene(mode,loginForm,regForm,forgotBox){
+  const s=S.settings, note=accountNotice();
+  if(note&&LAMP.step<0)LAMP.step=0;
+  const on=LAMP.step>=0, col=LAMP_COLORS[Math.max(0,LAMP.step)%LAMP_COLORS.length];
+  return `<section class="lamp-scene ${on?"on":""}" style="--lc:${col}">
+   <div class="lamp-brand"><h1>${esc(s.company)}</h1><p>${esc(s.tagline||"Built for performance")}</p></div>
+   <div class="lamp-stage">
+    <div class="lamp-wrap">${lampSVG()}<button class="cord-knob" data-act="lampcord" aria-label="${on?"Pull the cord to change the light":"Pull the cord to turn on the lamp"}" aria-pressed="${on}"></button><p class="lamp-hint">${on?"Pull again to change the light":"Pull the cord"}</p></div>
+    <div class="lamp-card" ${on?"":'aria-hidden="true" inert'}>
+     <div class="lc-top"><span>Your space</span><i></i></div>
+     <h2>${mode==="signup"?"Sign Up":"Welcome"}</h2>
+     <p class="lc-sub">${mode==="signup"?"Create an account to get started":"Log in to continue to your account"}</p>
+     <div class="lc-tabs"><a href="/account" class="${mode==="login"?"on":""}">Login</a><a href="/signup" class="${mode==="signup"?"on":""}">Sign Up</a></div>
+     ${note}
+     ${mode==="signup"?regForm:loginForm+forgotBox}
+    </div>
+   </div>
+  </section>`;
+}
 function accountNotice(){
   if(typeof location==="undefined")return "";
   const q=new URLSearchParams(location.search);
@@ -470,10 +508,7 @@ function accountNotice(){
 function pgAccount(){
   const u=curUser();
   if(LIVE.uid&&!u) return phead("Buyer panel","Loading your account…")+`<section><div class="wrap"><div class="empty">Loading.</div></div></section>`;
-  if(!u&&route==="signup") return phead("Create your <em>buyer account.</em>","Track quotes, save products and message the ORRA production team.")+
-  `<section><div class="wrap"><div class="auth-one"><div class="panel"><h3 style="font-size:30px;margin-bottom:14px">Create account</h3><form class="form" id="regForm"><div class="f2"><div class="field"><label for="g_name">Full name</label><input id="g_name" required autocomplete="name"></div><div class="field"><label for="g_company">Company</label><input id="g_company" autocomplete="organization"></div></div><div class="f2"><div class="field"><label for="g_email">Email</label><input id="g_email" type="email" required autocomplete="email"></div><div class="field"><label for="g_country">Country</label><input id="g_country" list="countryList" autocomplete="country-name" placeholder="Start typing…"><datalist id="countryList"><option value="Pakistan"><option value="United Kingdom"><option value="United States"><option value="Germany"><option value="France"><option value="Netherlands"><option value="United Arab Emirates"><option value="Saudi Arabia"><option value="Qatar"><option value="Canada"><option value="Australia"><option value="New Zealand"><option value="Ireland"><option value="Italy"><option value="Spain"><option value="Belgium"><option value="Sweden"><option value="Norway"><option value="Denmark"><option value="Switzerland"><option value="Austria"><option value="Poland"><option value="South Africa"><option value="India"><option value="Bangladesh"><option value="Sri Lanka"><option value="Malaysia"><option value="Singapore"><option value="Japan"><option value="China"><option value="Turkey"><option value="Oman"><option value="Kuwait"><option value="Bahrain"></datalist></div></div><div class="field"><label for="g_pass">Password</label><input id="g_pass" type="password" required autocomplete="new-password"><ul class="pw-rules" id="pwRules"><li data-r="len">At least 8 characters</li><li data-r="up">One capital letter (A–Z)</li><li data-r="sp">One special character (! @ # $ % …)</li></ul></div><p class="err" id="g_err"></p><button class="btn pri" type="submit">Create account</button></form><div class="switch-acct">Already have an account? <a class="btn sm" href="/account">Log in</a></div></div></div></div></section>`;
-  if(!u) return phead("Log in to your <em>buyer account.</em>","Track your quotes, manage your RFQ cart and saved products.")+
-  `<section><div class="wrap"><div class="auth-one">${accountNotice()}<div class="panel" id="loginPanel"><h3 style="font-size:30px;margin-bottom:6px">Log in</h3><p class="muted" style="margin-bottom:14px">Track quotes and messages from ORRA.</p><form class="form" id="loginForm"><div class="field"><label for="l_email">Email</label><input id="l_email" type="email" autocomplete="email" value="${esc(typeof location!=="undefined"?new URLSearchParams(location.search).get("email")||"":"")}"></div><div class="field"><label for="l_pass">Password</label><input id="l_pass" type="password" autocomplete="current-password"></div><p class="err" id="l_err"></p><button class="btn pri" type="submit">Log in</button></form><p style="margin-top:4px"><a href="#" data-act="forgot" class="forgot-link">Forgot password?</a></p><div id="forgotBox" class="forgot-box" hidden><p class="muted" style="font-size:13px">Enter your account email. We will send a link to set a new password.</p><div class="f-row"><input id="f_email" type="email" placeholder="you@company.com" autocomplete="email"><button type="button" class="btn sm pri" data-act="sendreset">Send reset link</button></div><p class="err" id="f_err"></p></div><div class="switch-acct">New to ORRA? <a class="btn sm" href="/signup">Create account</a></div></div></div></div></section>`;
+  if(!u) return authScene(route==="signup"?"signup":"login",`<form class="form" id="loginForm"><div class="field"><label for="l_email">Email</label><input id="l_email" type="email" autocomplete="email" value="${esc(typeof location!=="undefined"?new URLSearchParams(location.search).get("email")||"":"")}"></div><div class="field"><label for="l_pass" class="lbl-row"><span>Password</span><a href="#" data-act="forgot" class="forgot-link">Forgot?</a></label><input id="l_pass" type="password" autocomplete="current-password"></div><label class="remember"><input type="checkbox" id="l_remember" checked> Remember me</label><p class="err" id="l_err"></p><button class="lamp-btn" type="submit">Log In</button></form>`,`<form class="form" id="regForm"><div class="f2"><div class="field"><label for="g_name">Full name</label><input id="g_name" required autocomplete="name"></div><div class="field"><label for="g_company">Company</label><input id="g_company" autocomplete="organization"></div></div><div class="f2"><div class="field"><label for="g_email">Email</label><input id="g_email" type="email" required autocomplete="email"></div><div class="field"><label for="g_country">Country</label><input id="g_country" list="countryList" autocomplete="country-name" placeholder="Start typing…"><datalist id="countryList"><option value="Pakistan"><option value="United Kingdom"><option value="United States"><option value="Germany"><option value="France"><option value="Netherlands"><option value="United Arab Emirates"><option value="Saudi Arabia"><option value="Qatar"><option value="Canada"><option value="Australia"><option value="New Zealand"><option value="Ireland"><option value="Italy"><option value="Spain"><option value="Belgium"><option value="Sweden"><option value="Norway"><option value="Denmark"><option value="Switzerland"><option value="Austria"><option value="Poland"><option value="South Africa"><option value="India"><option value="Bangladesh"><option value="Sri Lanka"><option value="Malaysia"><option value="Singapore"><option value="Japan"><option value="China"><option value="Turkey"><option value="Oman"><option value="Kuwait"><option value="Bahrain"></datalist></div></div><div class="field"><label for="g_pass">Password</label><input id="g_pass" type="password" required autocomplete="new-password"><ul class="pw-rules" id="pwRules"><li data-r="len">At least 8 characters</li><li data-r="up">One capital letter (A–Z)</li><li data-r="sp">One special character (! @ # $ % …)</li></ul></div><p class="err" id="g_err"></p><button class="lamp-btn" type="submit">Create Account</button></form>`,`<div id="forgotBox" class="forgot-box" hidden><p class="muted" style="font-size:13px">Enter your account email. We will send a link to set a new password.</p><div class="f-row"><input id="f_email" type="email" placeholder="you@company.com" autocomplete="email"><button type="button" class="btn sm pri" data-act="sendreset">Send reset link</button></div><p class="err" id="f_err"></p></div>`);
   const mine=S.rfqs.filter(r=>r.userId===u.id||(!LIVE.on&&r.email.toLowerCase()===(u.email||"").toLowerCase()));
   const msgs=S.messages.filter(m=>m.userId===u.id||(m.email||"").toLowerCase()===(u.email||"").toLowerCase());
   const t=ui.acctTab;
@@ -642,7 +677,7 @@ function pageHTML(){
   else if(r==="reset-password")body=pgReset();
   else if(r==="admin")body=pgAdmin();
   else body=phead("Page not found","This page could not be found.")+`<section><div class="wrap"><a class="btn pri" href="#home">Back to home</a></div></section>`;
-  const panel=r==="admin"&&session.admin||r==="account"&&curUser();
+  const panel=r==="admin"&&session.admin||r==="account"&&curUser()||((r==="account"||r==="signup")&&!curUser());
   return linkify(header()+`<main class="${r==="shop"||r.startsWith("cat-")||r.startsWith("product-")?"dk":""}">${body}</main>`+(panel?"":footer()));
 }
 const EYE='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',EYE_OFF='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.3 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
@@ -659,6 +694,7 @@ document.addEventListener("click",e=>{
   const a=el.dataset.act, id=el.dataset.id;
   if(a==="mclose"&&e.target!==el)return;
   switch(a){
+   case"lampcord":{const sc=document.querySelector(".lamp-scene");const k=document.querySelector(".cord-knob");if(k){k.classList.remove("pull");void k.offsetWidth;k.classList.add("pull")}LAMP.step++;if(LAMP.step>=LAMP_COLORS.length)LAMP.step=-1;setTimeout(()=>{if(!sc)return;const on=LAMP.step>=0;sc.classList.toggle("on",on);if(on)sc.style.setProperty("--lc",LAMP_COLORS[LAMP.step]);const c=sc.querySelector(".lamp-card");if(on){c.removeAttribute("inert");c.removeAttribute("aria-hidden")}else{c.setAttribute("inert","");c.setAttribute("aria-hidden","true")}const h=sc.querySelector(".lamp-hint");if(h)h.textContent=on?"Pull again to change the light":"Pull the cord";k.setAttribute("aria-pressed",on);if(on&&LAMP.step===0){if(innerWidth<=760)c.scrollIntoView({behavior:"smooth",block:"start"});const f=c.querySelector("input");if(f)setTimeout(()=>f.focus({preventScroll:true}),innerWidth<=760?500:0)}},160);break}
    case"pwtoggle":{const i=el.parentNode.querySelector("input");const show=i.type==="password";i.type=show?"text":"password";el.innerHTML=show?EYE_OFF:EYE;el.setAttribute("aria-label",show?"Hide password":"Show password");i.focus();break}
    case"burger":$("#nav").classList.toggle("open");break;
    case"signout":signOutNow();break;
@@ -743,7 +779,7 @@ document.addEventListener("submit",e=>{
   e.preventDefault(); const f=e.target, v=id=>{const x=f.querySelector("#"+id);return x?x.value.trim():""};
   if(f.id==="contactForm"){if(!v("c_name")||!/^\S+@\S+\.\S+$/.test(v("c_email"))||!v("c_msg")){$("#c_err").textContent="Enter your name, a valid email and a message.";return}if(!$("#c_consent").checked){$("#c_err").textContent="Please accept the privacy policy.";return}
    touchMe({name:v("c_name"),email:v("c_email"),company:v("c_company")});S.messages.unshift({id:uid("m"),userId:session.user?session.user.id:"",name:v("c_name"),email:v("c_email"),company:v("c_company"),message:v("c_msg"),status:"Unread",reply:"",created:now()});if(!S.messages[0].userId)S.messages[0].leadId="leads/"+S.messages[0].id;log("New message from "+v("c_email"),"Website");toast("Message sent. We reply within one working day.");render();return}
-  if(f.id==="loginForm"){if(!LIVE.sb){$("#l_err").textContent="Login is not configured yet.";return}$("#l_err").textContent="Signing in…";LIVE.sb.auth.signInWithPassword({email:v("l_email"),password:$("#l_pass").value}).then(({error})=>{if(error){$("#l_err").textContent=error.message;return}location.reload()});return}
+  if(f.id==="loginForm"){if(!LIVE.sb){$("#l_err").textContent="Login is not configured yet.";return}try{const rm=$("#l_remember");if(rm&&!rm.checked){localStorage.setItem("orra_nomem","1");sessionStorage.setItem("orra_alive","1")}else localStorage.removeItem("orra_nomem")}catch(x){}$("#l_err").textContent="Signing in…";LIVE.sb.auth.signInWithPassword({email:v("l_email"),password:$("#l_pass").value}).then(({error})=>{if(error){$("#l_err").textContent=error.message;return}location.reload()});return}
   if(f.id==="regForm"){if(!v("g_name")||!/^\S+@\S+\.\S+$/.test(v("g_email"))){$("#g_err").textContent="Enter your name and a valid email.";return}if([["g_country","Country"],["g_company","Company"],["g_name","Full name"]].some(([i,l])=>v(i).includes("@")&&($("#g_err").textContent=l+" should not contain an email address. Please check that field.",$("#"+i).focus(),true)))return;{const bad=pwCheck($("#g_pass").value).filter(x=>!x[1]);if(bad.length){$("#g_err").textContent="Password needs: "+bad.map(x=>x[2]).join(", ")+".";$("#g_pass").focus();return}}if(!LIVE.sb){$("#g_err").textContent="Sign-up is not configured yet.";return}
    $("#g_err").textContent="Creating account…";const prof={name:v("g_name"),company:v("g_company"),country:v("g_country"),email:v("g_email")};
    LIVE.sb.auth.signUp({email:v("g_email"),password:$("#g_pass").value,options:{data:prof,emailRedirectTo:location.origin+"/account?confirmed=1"}}).then(async({data,error})=>{if(error){$("#g_err").textContent=/already|registered|exists/i.test(error.message)?"An account with this email already exists. Log in instead, or use a different email.":/rate limit|too many/i.test(error.message)?"We are receiving many sign-ups right now and could not send the confirmation email. Please try again in about an hour, or message us on WhatsApp.":error.message;return}if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){$("#g_err").style.color="";$("#g_err").innerHTML=`An account with this email <b>already exists</b>. <a href="/account?email=${encodeURIComponent(prof.email)}">Log in instead</a> or use <b>Forgot password?</b> on the login page.`;return}if(data.session){try{await LIVE.sb.auth.signOut({scope:"local"})}catch(e){}}location.replace("/account?check-email="+encodeURIComponent(prof.email))});return}
@@ -846,6 +882,7 @@ if(typeof document!=="undefined"){
     if(B.url&&B.key&&window.supabase){
       LIVE.sb=window.supabase.createClient(B.url,B.key);
       let {data:{session:ss}}=await LIVE.sb.auth.getSession();
+      try{if(ss&&localStorage.getItem("orra_nomem")&&!sessionStorage.getItem("orra_alive")){await LIVE.sb.auth.signOut({scope:"local"});localStorage.removeItem("orra_nomem");ss=null}}catch(x){}
       if(/[?&]confirmed=1/.test(location.search)){if(ss){try{await LIVE.sb.auth.signOut({scope:"local"})}catch(e){}}ss=null;if(location.hash)history.replaceState({},"",location.pathname+location.search)}
       if(ss){
         LIVE.uid=ss.user.id;
