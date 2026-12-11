@@ -153,7 +153,7 @@ function header(){
   return `${session.admin?`<div class="demo-bar"><div class="wrap"><span><b>Staff mode.</b> ${esc(LIVE.status)}</span><span><a data-go="admin">Admin panel</a> · <a data-act="signout">Sign out</a></span></div></div>`:""}
   <div class="topstrip"><span>${esc(S.content.ticker)} · ${esc(S.content.ticker)} · </span></div>
   <header class="site2">
-   <a class="brand" href="#home"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="var(--ink)" stroke-width="7"/><path d="M8 30 L30 9" stroke="var(--accent)" stroke-width="4"/></svg></span><span class="bt"><b>${esc(S.settings.company.toUpperCase())}</b><small>${esc(S.settings.tagline)}</small></span></a>
+   <a class="brand" href="#home" aria-label="${esc(S.settings.company)} home"><img class="brand-logo" src="/logo.svg" alt="${esc(S.settings.company)}" width="224" height="60"></a>
    <div class="bar">
     <nav class="main" id="nav"><div class="mob-acct mob-only"><a href="#account" class="mob-login"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> ${session.user?"My account":"Login / Sign up"}</a>${session.admin?`<a href="#admin" class="mob-login alt">Admin panel</a>`:`<a href="#admin" class="mob-login alt">Staff login</a>`}</div>${n.map(([r,l])=>r==="shop"
       ?`<div class="dd"><button type="button" class="dd-btn ${on(r)?"act":""}" data-menu="shop" aria-expanded="false">${l} <span class="car" aria-hidden="true">▾</span></button><div class="ddm">${S.categories.map((c,ci)=>`<div class="ddc" data-ci="${ci}"><button type="button" class="ddc-btn" data-menu="cat" aria-expanded="false">${esc(c.name)} <span class="car" aria-hidden="true">›</span></button><div class="dds"><a class="dds-all" href="#cat-${c.id}">All ${esc(c.name)} →</a>${c.subs.map(s=>`<a href="#cat-${c.id}" data-sub="${esc(s)}">${esc(s)}</a>`).join("")}</div></div>`).join("")}<a class="ddm-all" href="#shop"><b>All products</b></a></div></div>`
@@ -173,7 +173,7 @@ function footer(){
   const hasCta=route==="shop"||route.startsWith("cat-")||route.startsWith("product-");
   return `${hasCta?"":`<section class="f-cta"><div class="wrap"><h2>From product development to custom labels, packaging and bulk export.</h2><a class="pill-btn" href="#rfq">Request quote →</a></div></section>`}
   <footer class="site"><div class="wrap"><div class="cols f5">
-   <div><a class="f-brand" href="#home"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#fff" stroke-width="7"/><path d="M8 30 L30 9" stroke="var(--accent)" stroke-width="4"/></svg></span><b>${esc(s.company.toUpperCase())}</b></a><p style="margin-top:14px;max-width:280px">${esc(s.company)} is a custom sportswear, teamwear and private-label apparel manufacturer serving international B2B buyers: clubs, academies, schools, brands and distributors.</p><p class="f-tag">Custom apparel manufacturing / ${esc(s.address.split(",")[0])}, Pakistan</p></div>
+   <div><a class="f-brand" href="#home" aria-label="${esc(s.company)} home"><img src="/logo-white.svg" alt="${esc(s.company)}" width="210" height="56"></a><p style="margin-top:14px;max-width:280px">${esc(s.company)} is a custom sportswear, teamwear and private-label apparel manufacturer serving international B2B buyers: clubs, academies, schools, brands and distributors.</p><p class="f-tag">Custom apparel manufacturing / ${esc(s.address.split(",")[0])}, Pakistan</p></div>
    <div><h5>Company</h5><a href="#about">About ${esc(s.company.split(" ")[0])}</a><a href="#manufacturing">Manufacturing</a><a href="#private-label">Private Label</a><a href="#markets">Global Markets</a><a href="#blog">Knowledge Center</a><a href="#contact">Contact</a></div>
    <div><h5>Categories</h5>${S.categories.map(c=>`<a href="#cat-${c.id}">${esc(c.name)}</a>`).join("")}</div>
    <div><h5>Product types</h5>${types.map(t=>`<a href="#shop">${esc(t)}</a>`).join("")}</div>
@@ -481,7 +481,7 @@ function authScene(mode,loginForm,regForm,forgotBox){
   if(note&&LAMP.step<0)LAMP.step=0;
   const on=LAMP.step>=0, col=LAMP_COLORS[Math.max(0,LAMP.step)%LAMP_COLORS.length];
   return `<section class="lamp-scene ${on?"on":""}" style="--lc:${col}">
-   <div class="lamp-brand"><h1>${esc(s.company)}</h1><p>${esc(s.tagline||"Built for performance")}</p></div>
+   <div class="lamp-brand"><img class="lamp-logo" src="/logo-icon-white.svg" alt="" width="54" height="54"><h1>${esc(s.company)}</h1><p>${esc(s.tagline||"Built for performance")}</p></div>
    <div class="lamp-stage">
     <div class="lamp-wrap">${lampSVG()}<button class="cord-knob" data-act="lampcord" aria-label="${on?"Pull the cord to change the light":"Pull the cord to turn on the lamp"}" aria-pressed="${on}"></button><p class="lamp-hint">${on?"Pull again to change the light":"Pull the cord"}</p></div>
     <div class="lamp-card" ${on?"":'aria-hidden="true" inert'}>

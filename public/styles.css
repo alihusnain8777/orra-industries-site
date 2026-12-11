@@ -826,3 +826,12 @@ header.site2 .dds a.dds-all{grid-column:1/-1;color:var(--accent)!important;font-
 @media (max-width:760px){.lamp-stage{flex-direction:column;gap:0}.lamp-wrap{width:min(250px,70vw)}.lamp-card{transform:translateY(20px)}.lamp-scene{padding-top:28px}}
 @media (max-width:420px){.lamp-card .f2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.lamp-card,.lamp-scene::before,.cord-knob{transition:none;animation:none}}
+
+/* ===== ORRA logo ===== */
+header.site2 .brand{padding-top:6px;padding-bottom:6px}
+.brand-logo{display:block;height:50px;width:auto;max-width:none}
+.f-brand img{display:block;height:52px;width:auto}
+.lamp-logo{display:block;margin:0 auto 8px;width:54px;height:54px;opacity:.55;filter:grayscale(1);transition:opacity .6s,filter .6s}
+.lamp-scene.on .lamp-logo{opacity:1;filter:none}
+@media (max-width:600px){.brand-logo{height:34px}}
+@media (max-width:360px){.brand-logo{height:30px}}
